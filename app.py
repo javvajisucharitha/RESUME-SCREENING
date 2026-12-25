@@ -88,11 +88,13 @@ with tab1:
 
 with tab2:
     role = st.text_input("Job role", placeholder="Enter job role")
-    jd = st.text_area("Job description", placeholder="Paste job description")
+    jd = st.text_area("Job description", placeholder="Enter job description")
     skills = st.text_input("Required skills (comma separated)",
-                           placeholder="e.g. gmp, hplc, documentation")
+                           placeholder="Enter required skills")
     files = st.file_uploader("Upload resumes", type=["pdf", "docx", "txt"],
                              accept_multiple_files=True)
+    need = re.findall(r"(\d+(?:\.\d+)?)\s*(?:(?:-|to)\s*\d+\s*)?\+?\s*(?:years?|yrs?)", jd.lower())
+    min_exp = float(need[0]) if need else 0
     cutoff = st.slider("Shortlist cut-off score %", 0, 100, 50)
     if files and (jd.strip() or skills.strip()):
         extra = [s.strip().lower() for s in skills.split(",") if s.strip()]
@@ -100,9 +102,22 @@ with tab2:
         full_jd = f"{role} {jd} {', '.join(extra)}"
         rows = []
         for f in files:
-            score, matched, missing = match(read_resume(f), full_jd)
-            rows.append({"Resume": f.name, "Score %": score,
-                         "Status": "Shortlisted" if score >= cutoff else "Not shortlisted",
+            resume = read_resume(f)
+            score, matched, missing = match(resume, full_jd)
+            flat = " ".join(resume.lower().split())
+            years = re.findall(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?(?:\s+[a-z]+){0,3}?\s+experience", flat)
+            years += re.findall(r"experience\s*:?\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)", flat)
+            exp = max((float(y) for y in years), default=None)
+            if score < cutoff:
+                status = "Not shortlisted"
+            elif min_exp == 0 or (exp is not None and exp >= min_exp):
+                status = "Shortlisted"
+            elif exp is not None or "fresher" in flat:
+                status = "Not shortlisted (experience)"
+            else:
+                status = "Check experience manually"
+            rows.append({"Resume": f.name, "Score %": score, "Experience (yrs)": exp,
+                         "Status": status,
                          "Matched": ", ".join(matched), "Missing": ", ".join(missing)})
         result = pd.DataFrame(rows).sort_values("Score %", ascending=False)
         st.dataframe(result, hide_index=True)
