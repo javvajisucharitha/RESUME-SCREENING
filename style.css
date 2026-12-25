@@ -1,0 +1,12 @@
+.stApp { background: linear-gradient(135deg, #e9d5ff, #e0e7ff 45%, #bfdbfe 75%, #f5d0fe); color: #0f0a4a; }
+header[data-testid="stHeader"] { background: transparent; }
+.stApp h1 { color: #0f0a4a; font-size: 3rem; max-width: 900px; }
+.stApp h1::before { content: "🤖 "; }
+.stApp label p { color: #0f0a4a; font-size: 1.1rem; font-weight: 700; }
+.stApp [data-baseweb="tab"] { background: #ffffffaa; color: #0f0a4a; border-radius: 14px 14px 0 0; padding: 0 24px; }
+.stApp [data-baseweb="tab"][aria-selected="true"] { background: #4c1dd4; }
+.stApp [data-baseweb="tab"][aria-selected="true"] p { color: #fff; }
+.stApp [data-baseweb="tab-highlight"] { background: #4c1dd4; }
+.stApp [data-testid="stFileUploaderDropzone"] { background: #ffffffdd; border: 2px dashed #a78bfa; border-radius: 18px; padding: 28px; }
+.stApp [data-testid="stFileUploaderDropzone"] button { background: #5b21e6; color: #fff; border: none; border-radius: 12px; }
+.stApp .block-container { background: url("hero.png") no-repeat top 40px right / 300px; }
