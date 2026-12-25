@@ -1,4 +1,4 @@
-.stApp { background: linear-gradient(135deg, #e9d5ff, #e0e7ff 45%, #bfdbfe 75%, #f5d0fe); color: #0f0a4a; }
+.stApp { background: linear-gradient(135deg, #e9d5ff, #e0e7ff 45%, #bfdbfe 75%, #f5d0fe) !important; color: #0f0a4a; }
 header[data-testid="stHeader"] { background: transparent; }
 .stApp h1 { color: #0f0a4a; font-size: 3rem; max-width: 900px; }
 .stApp h1::before { content: "🤖 "; }
