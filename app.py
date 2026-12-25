@@ -64,16 +64,20 @@ with tab1:
                 st.warning("No matching jobs found for this resume.")
 
 with tab2:
-    role = st.selectbox("Job role", jobs.title)
-    jd = st.text_area("Job description (editable)",
-                      jobs.loc[jobs.title == role, "description"].iloc[0], key=role)
+    role = st.text_input("Job role", placeholder="Enter job role")
+    jd = st.text_area("Job description", placeholder="Paste job description")
+    skills = st.text_input("Required skills (comma separated)",
+                           placeholder="e.g. gmp, hplc, documentation")
     files = st.file_uploader("Upload resumes", type=["pdf", "docx", "txt"],
                              accept_multiple_files=True)
     cutoff = st.slider("Shortlist cut-off score %", 0, 100, 50)
-    if files and jd.strip():
+    if files and (jd.strip() or skills.strip()):
+        extra = [s.strip().lower() for s in skills.split(",") if s.strip()]
+        SKILLS.extend([s for s in extra if s not in SKILLS])
+        full_jd = f"{role} {jd} {', '.join(extra)}"
         rows = []
         for f in files:
-            score, matched, missing = match(read_resume(f), jd)
+            score, matched, missing = match(read_resume(f), full_jd)
             rows.append({"Resume": f.name, "Score %": score,
                          "Status": "Shortlisted" if score >= cutoff else "Not shortlisted",
                          "Matched": ", ".join(matched), "Missing": ", ".join(missing)})
