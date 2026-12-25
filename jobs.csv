@@ -1,7 +1,31 @@
 title,description
-Python Developer,"Python SQL Flask Django Git developer building web applications"
-Java Full Stack Developer,"Java Spring Boot Hibernate SQL HTML CSS JavaScript web development"
-Frontend Developer,"HTML CSS JavaScript React Git responsive websites"
-Data Analyst,"Python SQL Excel Power BI statistics pandas data analysis reports"
-Machine Learning Engineer,"Python machine learning deep learning NLP numpy pandas models"
-HR Recruiter,"recruitment sourcing screening onboarding communication Excel hiring candidates"
+Python Developer,python;sql;django;flask;git
+Java Full Stack Developer,java;spring boot;hibernate;sql;html;css;javascript
+Data Analyst,sql;excel;power bi;python;statistics
+Software Tester,manual testing;selenium;test cases;jira;sql
+HR Recruiter,recruitment;sourcing;screening;onboarding;communication
+Pharma QA Executive,quality assurance;gmp;sop;deviation;capa;audit
+Pharma QC Analyst,quality control;hplc;gc;dissolution;gmp
+Regulatory Affairs Associate,regulatory affairs;dossier;documentation;gmp;stability
+Accountant,accounting;tally;gst;taxation;excel
+Finance Analyst,financial modelling;budgeting;forecasting;excel;accounting
+Bank Officer,banking;kyc;customer service;loans;communication
+Sales Executive,sales;lead generation;negotiation;crm;communication
+Digital Marketing Executive,digital marketing;seo;social media;google ads;content writing
+Content Writer,content writing;editing;seo;research;english
+Graphic Designer,photoshop;illustrator;canva;figma;typography
+Customer Support Executive,customer service;communication;crm;problem solving;english
+Civil Engineer,autocad;construction;site supervision;estimation;surveying
+Mechanical Engineer,autocad;solidworks;manufacturing;maintenance;cad
+Electrical Engineer,electrical maintenance;plc;scada;wiring;transformers
+Electronics Engineer,embedded systems;pcb;microcontrollers;vlsi;matlab
+Staff Nurse,nursing;patient care;medication administration;icu;vital signs
+Pharmacist,pharmacy;dispensing;prescription;inventory;patient counselling
+Lab Technician,pathology;sample collection;microbiology;biochemistry;lab equipment
+Teacher,teaching;lesson planning;classroom management;communication;assessment
+Supply Chain Executive,supply chain;logistics;inventory;procurement;sap
+Production Executive,production;manufacturing;gmp;quality control;safety
+Hotel Management Executive,hospitality;front office;housekeeping;food and beverage;guest relations
+Legal Associate,legal research;drafting;contracts;litigation;compliance
+Office Administrator,ms office;data entry;typing;documentation;communication
+Business Analyst,requirement gathering;sql;excel;documentation;stakeholder management
