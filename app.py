@@ -13,13 +13,34 @@ SKILLS = sorted({s.strip() for d in jobs.description for s in d.lower().split(";
 def read_resume(file):
     name = file.name.lower()
     if name.endswith(".pdf"):
-        return " ".join(page.extract_text() or "" for page in PdfReader(file).pages)
+        return "\n".join(page.extract_text() or "" for page in PdfReader(file).pages)
     if name.endswith(".docx"):
         doc = Document(file)
         parts = [p.text for p in doc.paragraphs]
         parts += [c.text for t in doc.tables for r in t.rows for c in r.cells]
-        return " ".join(parts)
+        return "\n".join(parts)
     return file.read().decode("utf-8", errors="ignore")
+
+
+def skills_section(text):
+    out, on = [], False
+    for line in text.splitlines():
+        clean = line.strip(" •●▪-*:\t")
+        if not clean:
+            continue
+        head, _, rest = clean.partition(":")
+        head = head.lower().strip()
+        if len(head.split()) <= 4 and re.search(r"skills|competenc|expertise", head):
+            on = True
+            if rest.strip():
+                out.append(clean)
+            continue
+        if not rest and len(head.split()) <= 4 and "," not in head and re.search(
+                r"experience|education|project|certif|declaration|personal|^languages|achievement|summary|objective", head):
+            on = False
+        if on:
+            out.append(clean)
+    return out
 
 
 def find_skills(text):
@@ -49,7 +70,9 @@ with tab1:
         if not text.strip():
             st.error("No text found. Upload a text-based PDF or DOCX, not a scanned image.")
         else:
-            st.write("**Skills found:**", ", ".join(sorted(find_skills(text))) or "None")
+            found = skills_section(text) or sorted(find_skills(text))
+            st.write("**Skills found:**")
+            st.text("\n".join(found) or "None")
             rows = []
             for _, job in jobs.iterrows():
                 score, matched, missing = match(text, f"{job.title} {job.description}")
