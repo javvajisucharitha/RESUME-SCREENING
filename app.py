@@ -6,11 +6,8 @@ from docx import Document
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-SKILLS = ["python", "java", "c++", "sql", "mysql", "html", "css", "javascript", "react",
-          "spring boot", "hibernate", "jsp", "servlets", "django", "flask", "aws", "git",
-          "excel", "power bi", "tableau", "pandas", "numpy", "statistics",
-          "machine learning", "deep learning", "nlp", "recruitment", "sourcing",
-          "screening", "onboarding", "payroll", "employee engagement", "communication"]
+jobs = pd.read_csv("jobs.csv")
+SKILLS = sorted({s.strip() for d in jobs.description for s in d.lower().split(";") if s.strip()})
 
 
 def read_resume(file):
@@ -43,7 +40,6 @@ def match(resume, job):
 
 st.set_page_config(page_title="AI Resume Screening", layout="wide")
 st.title("AI-Based Resume Screening and Job Recommendation System")
-jobs = pd.read_csv("jobs.csv")
 tab1, tab2 = st.tabs(["Job recommendation", "Resume screening (HR)"])
 
 with tab1:
@@ -57,11 +53,15 @@ with tab1:
             rows = []
             for _, job in jobs.iterrows():
                 score, matched, missing = match(text, f"{job.title} {job.description}")
-                rows.append({"Job": job.title, "Score %": score,
-                             "Matched skills": ", ".join(matched),
-                             "Skills to learn": ", ".join(missing)})
+                if matched:
+                    rows.append({"Job": job.title, "Score %": score,
+                                 "Matched skills": ", ".join(matched),
+                                 "Skills to learn": ", ".join(missing)})
             st.subheader("Top 3 jobs for you")
-            st.dataframe(pd.DataFrame(rows).nlargest(3, "Score %"), hide_index=True)
+            if rows:
+                st.dataframe(pd.DataFrame(rows).nlargest(3, "Score %"), hide_index=True)
+            else:
+                st.warning("No matching jobs found for this resume.")
 
 with tab2:
     role = st.selectbox("Job role", jobs.title)
